@@ -312,6 +312,49 @@ nav[aria-label="Main"] a[aria-current="page"] { background: var(--line); color: 
 .pub-links a { color: var(--accent-ink); text-decoration: none; }
 .pub-links a:hover { text-decoration: underline; }
 
+.pub-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pub-links button:hover, .pub-links button[aria-expanded="true"] { text-decoration: underline; }
+
+.bib { position: relative; margin-top: 10px; }
+
+.bib pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+.bib-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.bib-copy:hover { border-color: var(--ink); color: var(--ink); }
+
 /* ---------- WikiPDF-VQA demo ---------- */
 
 .demo {
@@ -445,30 +488,67 @@ nav[aria-label="Main"] a[aria-current="page"] { background: var(--line); color: 
 .news time { padding-top: 3px; color: var(--muted); font-family: var(--mono); font-size: 13px; }
 .news-body { color: var(--ink-2); }
 
-/* ---------- paper figure card ---------- */
+/* ---------- long-document QA illustration ---------- */
 
-.pub-fig {
+.ld-body { grid-template-columns: minmax(0, 1fr) 330px; }
+
+.pages { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px; max-width: 420px; }
+
+.pg {
   display: grid;
-  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
-  gap: 24px;
-  align-items: center;
-  margin: 18px 0 2px;
-  padding: 18px 20px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--raised);
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s, opacity 0.2s;
 }
 
-/* the plot is a white-background PDF figure, so it keeps a white mat in dark mode too */
-.pub-fig .plot { padding: 10px; border-radius: 12px; background: #fff; }
-.pub-fig img { display: block; width: 100%; height: auto; }
-.pub-fig figcaption { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.pg.pdf {
+  border-color: var(--accent);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 4px, color-mix(in srgb, var(--accent) 55%, transparent) 4px 5px),
+    color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.pg.img { border-color: var(--teal); background: color-mix(in srgb, var(--teal) 30%, transparent); }
+.pg.txt {
+  border-color: var(--muted);
+  background: repeating-linear-gradient(to bottom, transparent 0 4px, color-mix(in srgb, var(--muted) 45%, transparent) 4px 5px);
+}
+.pg.pick { border-color: var(--accent); background: var(--accent); }
+.pg.off { opacity: 0.35; }
+
+.flow { margin-top: 14px; color: var(--muted); font-size: 14.5px; }
+.flow span[data-ld-sent] { color: var(--ink); font-weight: 600; }
+.flow .arrow { margin: 0 4px; }
+
+.tok {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.ld-bars li { grid-template-columns: 86px 1fr 44px 34px; }
+[data-longdoc] .status { min-height: 4.6em; }
+.ld-bars .pt { font-family: var(--mono); font-size: 11.5px; text-align: right; }
 
 /* ---------- inner pages ---------- */
 
 .page-head { padding-top: clamp(48px, 8vw, 96px); }
 .page-title { margin-top: 14px; font-size: clamp(40px, 6vw, 68px); }
 .page-lede { margin-top: 16px; color: var(--ink-2); font-size: 18px; }
+
+.missing { min-height: 52vh; }
+.missing-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
 .search { display: block; margin-top: 26px; max-width: 460px; }
 
@@ -546,7 +626,9 @@ nav[aria-label="Main"] a[aria-current="page"] { background: var(--line); color: 
   .year { position: static; padding-top: 18px; }
   .demo { padding: 14px 14px 12px; }
   .demo-body { grid-template-columns: 1fr; gap: 18px; }
-  .pub-fig { grid-template-columns: 1fr; gap: 14px; }
+  .ld-body { grid-template-columns: 1fr; }
+  .tabs { flex: 1 1 100%; flex-wrap: wrap; }
+  .tabs button { min-width: 0; }
   .mini { font-size: 12.5px; }
   .mini th, .mini td { padding: 6px; }
 }

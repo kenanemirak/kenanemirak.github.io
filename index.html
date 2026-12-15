@@ -11,8 +11,11 @@
 <meta property="og:description" content="Kenan Emir Ak (Kenan E. Ak) is an Applied Scientist at Amazon working on vision-language models, document understanding and multimodal learning. Ph.D., National University of Singapore.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://kenanemirak.github.io/">
-<meta property="og:image" content="https://kenanemirak.github.io/assets/kenan.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://kenanemirak.github.io/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kenan Emir Ak, Applied Scientist · Amazon">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -83,7 +86,14 @@
   <h3 class="pub-title"><a href="https://openreview.net/forum?id=a88ry3DxS0">Repair or Recall? Measuring Document Faithfulness with Counterfactual PDF Perturbations</a></h3>
   <p class="pub-authors"><b>Kenan E. Ak</b>, Gwang Gook Lee, Jay Mohta, Yan Xu, Dimitrios Dimitriadis</p>
   
-  <p class="pub-links"><a href="https://openreview.net/forum?id=a88ry3DxS0">Paper</a> · <a href="https://github.com/kenanemirak/wikipdf-vqa">Code</a> · <a href="https://kenanemirak.github.io/wikipdf-vqa/">Project page</a></p>
+  <p class="pub-links"><a href="https://openreview.net/forum?id=a88ry3DxS0">Paper</a> · <a href="https://github.com/kenanemirak/wikipdf-vqa">Code</a> · <a href="https://kenanemirak.github.io/wikipdf-vqa/">Project page</a> · <button type="button" data-bib-toggle aria-expanded="false" aria-controls="bib-repairrecall">BibTeX</button></p>
+  <div class="bib" id="bib-repairrecall" hidden><pre>@inproceedings{ak2026repairorrecall,
+  title     = {Repair or Recall? Measuring Document Faithfulness with Counterfactual {PDF} Perturbations},
+  author    = {Ak, Kenan E. and Lee, Gwang Gook and Mohta, Jay and Xu, Yan and Dimitriadis, Dimitrios},
+  booktitle = {NeurIPS 2026 Workshop on Grounded and Faithful Vision-Language Models for Real-World Deployment (VLM4RWD)},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=a88ry3DxS0}
+}</pre><button type="button" class="bib-copy" data-bib-copy>Copy</button></div>
   
 <figure class="demo" data-demo aria-label="How WikiPDF-VQA edits a table cell and what models answer">
   <div class="demo-top">
@@ -161,38 +171,165 @@
 
 </article><article class="pub" id="routingcl">
   <div class="pub-meta"><span class="badge accent">AACL 2026</span></div>
-  <h3 class="pub-title"><a href="https://arxiv.org/abs/2511.01831">Routing-Based Continual Learning for Multimodal Large Language Models</a></h3>
+  <h3 class="pub-title"><a href="https://aclanthology.org/2026.aacl-long.99/">Routing-Based Continual Learning for Multimodal Large Language Models</a></h3>
   <p class="pub-authors">Jay Mohta, <b>Kenan E. Ak</b>, Gwang Gook Lee, Dimitrios Dimitriadis, Yan Xu, Mingwei Shen</p>
   
-  <p class="pub-links"><a href="https://arxiv.org/abs/2511.01831">arXiv</a></p>
+  <p class="pub-links"><a href="https://aclanthology.org/2026.aacl-long.99/">Paper</a> · <a href="https://arxiv.org/abs/2511.01831">arXiv</a> · <button type="button" data-bib-toggle aria-expanded="false" aria-controls="bib-routingcl">BibTeX</button></p>
+  <div class="bib" id="bib-routingcl" hidden><pre>@inproceedings{mohta2026routingcl,
+  title     = {Routing-Based Continual Learning for Multimodal Large Language Models},
+  author    = {Mohta, Jay and Ak, Kenan E. and Lee, Gwang Gook and Dimitriadis, Dimitrios and Xu, Yan and Shen, Mingwei},
+  booktitle = {Proceedings of the 15th International Joint Conference on Natural Language Processing and the 5th Conference of the {A}sia-Pacific Chapter of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {2177--2192},
+  year      = {2026},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/2026.aacl-long.99},
+  url       = {https://aclanthology.org/2026.aacl-long.99/}
+}</pre><button type="button" class="bib-copy" data-bib-copy>Copy</button></div>
   
 </article><article class="pub" id="vlmpipelines">
   <div class="pub-meta"><span class="badge accent">EMNLP 2026 Industry</span></div>
   <h3 class="pub-title"><a href="https://aclanthology.org/2026.emnlp-industry.141/">An Empirical Study of VLM Pipelines for Long-Document QA</a></h3>
   <p class="pub-authors"><b>Kenan E. Ak</b>, Jay Mohta, Gwang Gook Lee, Yan Xu, Dimitrios Dimitriadis</p>
   
-  <p class="pub-links"><a href="https://aclanthology.org/2026.emnlp-industry.141/">Paper</a></p>
-  <figure class="pub-fig"><div class="plot"><img src="assets/longdoc_tokens.png" alt="Scatter plot of MMLongBench-Doc accuracy against mean input tokens per question for raw PDF, all page images, MinerU text, top-5 page images and agent pipelines" width="1053" height="816" loading="lazy"></div><figcaption>MMLongBench-Doc accuracy against input tokens per question (up and left is better). With Sonnet 4.5, reading only the top-5 retrieved pages scores as well as the whole PDF (0.537 vs 0.538) on about a tenth of the tokens (7.6k vs 80k), and the tool-using agents score highest.</figcaption></figure>
+  <p class="pub-links"><a href="https://aclanthology.org/2026.emnlp-industry.141/">Paper</a> · <a href="https://arxiv.org/abs/2609.29933">arXiv</a> · <button type="button" data-bib-toggle aria-expanded="false" aria-controls="bib-vlmpipelines">BibTeX</button></p>
+  <div class="bib" id="bib-vlmpipelines" hidden><pre>@inproceedings{ak2026vlmpipelines,
+  title     = {An Empirical Study of {VLM} Pipelines for Long-Document {QA}},
+  author    = {Ak, Kenan E. and Mohta, Jay and Lee, Gwang Gook and Xu, Yan and Dimitriadis, Dimitrios},
+  booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track},
+  pages     = {2369--2390},
+  year      = {2026},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/2026.emnlp-industry.141},
+  url       = {https://aclanthology.org/2026.emnlp-industry.141/}
+}</pre><button type="button" class="bib-copy" data-bib-copy>Copy</button></div>
+  
+<figure class="demo" data-longdoc aria-label="Five ways to give a long PDF to a vision-language model">
+  <div class="demo-top">
+    <p class="demo-label"><span class="live"></span>Feeding a long PDF to the model</p>
+    <p class="demo-q">MMLongBench-Doc · <strong>Claude Sonnet 4.5</strong></p>
+  </div>
+  <div class="demo-body ld-body">
+    <div>
+      <div class="pages" aria-hidden="true"><span class="pg" data-pg="0"></span><span class="pg" data-pg="1"></span><span class="pg" data-pg="2"></span><span class="pg" data-pg="3"></span><span class="pg" data-pg="4"></span><span class="pg" data-pg="5"></span><span class="pg" data-pg="6"></span><span class="pg" data-pg="7"></span><span class="pg" data-pg="8"></span><span class="pg" data-pg="9"></span><span class="pg" data-pg="10"></span><span class="pg" data-pg="11"></span><span class="pg" data-pg="12"></span><span class="pg" data-pg="13"></span><span class="pg" data-pg="14"></span><span class="pg" data-pg="15"></span><span class="pg" data-pg="16"></span><span class="pg" data-pg="17"></span><span class="pg" data-pg="18"></span><span class="pg" data-pg="19"></span><span class="pg" data-pg="20"></span><span class="pg" data-pg="21"></span><span class="pg" data-pg="22"></span><span class="pg" data-pg="23"></span><span class="pg" data-pg="24"></span><span class="pg" data-pg="25"></span><span class="pg" data-pg="26"></span><span class="pg" data-pg="27"></span><span class="pg" data-pg="28"></span><span class="pg" data-pg="29"></span><span class="pg" data-pg="30"></span><span class="pg" data-pg="31"></span><span class="pg" data-pg="32"></span><span class="pg" data-pg="33"></span><span class="pg" data-pg="34"></span><span class="pg" data-pg="35"></span><span class="pg" data-pg="36"></span><span class="pg" data-pg="37"></span><span class="pg" data-pg="38"></span><span class="pg" data-pg="39"></span></div>
+      <p class="flow"><span data-ld-sent>5 retrieved pages</span> <span class="arrow">→</span> reader
+        <span class="tok" data-ld-tok>7.6k tokens</span></p>
+    </div>
+    <div class="demo-bars ld-bars">
+      <p class="demo-label">Accuracy · input tokens</p>
+      <ol>
+        <li data-ld-row="pdf"><span>Whole PDF</span><span class="bar"><i style="width:53.8%"></i></span><span class="pv">53.8%</span><span class="pt">80k</span></li>
+        <li data-ld-row="img"><span>Page images</span><span class="bar"><i style="width:49.6%"></i></span><span class="pv">49.6%</span><span class="pt">38k</span></li>
+        <li data-ld-row="txt"><span>Text</span><span class="bar"><i style="width:48%"></i></span><span class="pv">48.0%</span><span class="pt">27k</span></li>
+        <li data-ld-row="top5" class="on"><span>Top-5 pages</span><span class="bar"><i style="width:53.7%"></i></span><span class="pv">53.7%</span><span class="pt">7.6k</span></li>
+        <li data-ld-row="agent"><span>Agent</span><span class="bar"><i style="width:62.5%"></i></span><span class="pv">62.5%</span><span class="pt">20k</span></li>
+      </ol>
+      <p class="demo-note">Tokens: mean input tokens the reader sees per question; the retriever's own cost is not counted.</p>
+    </div>
+  </div>
+  <div class="demo-foot">
+    <div class="tabs" role="group" aria-label="How the document is given to the model">
+      <button type="button" data-ld="pdf" aria-pressed="false">PDF</button>
+      <button type="button" data-ld="img" aria-pressed="false">Images</button>
+      <button type="button" data-ld="txt" aria-pressed="false">Text</button>
+      <button type="button" data-ld="top5" aria-pressed="true">Top-5</button>
+      <button type="button" data-ld="agent" aria-pressed="false">Agent</button>
+    </div>
+    <p class="status" data-ld-status aria-live="polite">A retriever picks the 5 pages most likely to hold the answer, and only those are read. It scores about as well as the whole PDF (53.7% vs 53.8%) on about a tenth of the tokens.</p>
+  </div>
+</figure>
+<script>
+(function () {
+  var PICK = [3, 16, 17, 25, 32], OPEN = [16, 17, 32];
+  var S = {
+    pdf: {sent: "The whole PDF", tok: "80k tokens",
+      status: "The raw PDF goes in as one file. It is the most expensive input, 80k tokens per question, and scores 53.8%."},
+    img: {sent: "Every page as an image", tok: "38k tokens",
+      status: "Every page goes in as an image. That is half the tokens of the PDF, but the score falls to 49.6%."},
+    txt: {sent: "Every page as parsed text", tok: "27k tokens",
+      status: "A parser (MinerU) turns each page into text first. It is cheaper again, and scores 48.0%, the lowest of the five."},
+    top5: {sent: "5 retrieved pages", tok: "7.6k tokens",
+      status: "A retriever picks the 5 pages most likely to hold the answer, and only those are read. It scores about as well as the whole PDF (53.7% vs 53.8%) on about a tenth of the tokens."},
+    agent: {sent: "Pages the agent opens", tok: "20k tokens",
+      status: "An agent reads a short catalog of the document and opens pages with tools when it needs them, 2.68 tool calls per question on average. It scores highest, 62.5%, on a quarter of the PDF's tokens."}
+  };
+  document.querySelectorAll("[data-longdoc]").forEach(function (fig) {
+    var tiles = fig.querySelectorAll("[data-pg]");
+    function show(k) {
+      var s = S[k];
+      tiles.forEach(function (t, i) {
+        var c = "pg";
+        if (k === "pdf" || k === "img" || k === "txt") c += " " + k;
+        else if (k === "top5") c += PICK.indexOf(i) >= 0 ? " pick" : " off";
+        else c += OPEN.indexOf(i) >= 0 ? " pick" : " off";
+        t.className = c;
+        t.textContent = k === "agent" && OPEN.indexOf(i) >= 0 ? String(OPEN.indexOf(i) + 1) : "";
+      });
+      fig.querySelector("[data-ld-sent]").textContent = s.sent;
+      fig.querySelector("[data-ld-tok]").textContent = s.tok;
+      fig.querySelector("[data-ld-status]").textContent = s.status;
+      fig.querySelectorAll("[data-ld-row]").forEach(function (li) {
+        li.classList.toggle("on", li.getAttribute("data-ld-row") === k);
+      });
+      fig.querySelectorAll("[data-ld]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-ld") === k));
+      });
+    }
+    fig.querySelectorAll("[data-ld]").forEach(function (b) {
+      b.addEventListener("click", function () { show(b.getAttribute("data-ld")); });
+    });
+    show("top5");
+  });
+})();
+</script>
+
 </article><article class="pub" id="readrewrite">
   <div class="pub-meta"><span class="badge accent">EMNLP 2026 Findings</span></div>
   <h3 class="pub-title"><a href="https://aclanthology.org/2026.findings-emnlp.1368/">Do VLMs Read or Rewrite? On Transcription Faithfulness in Vision-Language Models</a></h3>
   <p class="pub-authors">Gwang Gook Lee, <b>Kenan E. Ak</b>, Jay Mohta, Yan Xu, Dimitrios Dimitriadis</p>
   
-  <p class="pub-links"><a href="https://aclanthology.org/2026.findings-emnlp.1368/">Paper</a> · <a href="https://github.com/gwanglee/DoVLMsRead">Code</a> · <a href="https://gwanglee.github.io/DoVLMsRead/">Project page</a></p>
+  <p class="pub-links"><a href="https://aclanthology.org/2026.findings-emnlp.1368/">Paper</a> · <a href="https://arxiv.org/abs/2607.21617">arXiv</a> · <a href="https://github.com/gwanglee/DoVLMsRead">Code</a> · <a href="https://gwanglee.github.io/DoVLMsRead/">Project page</a> · <button type="button" data-bib-toggle aria-expanded="false" aria-controls="bib-readrewrite">BibTeX</button></p>
+  <div class="bib" id="bib-readrewrite" hidden><pre>@inproceedings{lee2026readrewrite,
+  title     = {Do {VLMs} Read or Rewrite? On Transcription Faithfulness in Vision-Language Models},
+  author    = {Lee, Gwang Gook and Ak, Kenan E. and Mohta, Jay and Xu, Yan and Dimitriadis, Dimitrios},
+  booktitle = {Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2026},
+  pages     = {29077--29092},
+  year      = {2026},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/2026.findings-emnlp.1368},
+  url       = {https://aclanthology.org/2026.findings-emnlp.1368/}
+}</pre><button type="button" class="bib-copy" data-bib-copy>Copy</button></div>
   
 </article><article class="pub" id="rlautoregressive">
   <div class="pub-meta"><span class="badge accent">ECCV 2020</span></div>
   <h3 class="pub-title"><a href="https://link.springer.com/chapter/10.1007/978-3-030-58589-1_2">Incorporating Reinforced Adversarial Learning in Autoregressive Image Generation</a></h3>
   <p class="pub-authors"><b>Kenan E. Ak</b>, Ning Xu, Zhe Lin, Yilin Wang</p>
   
-  
+  <p class="pub-links"><a href="https://link.springer.com/chapter/10.1007/978-3-030-58589-1_2">Paper</a> · <a href="https://arxiv.org/abs/2007.09923">arXiv</a> · <button type="button" data-bib-toggle aria-expanded="false" aria-controls="bib-rlautoregressive">BibTeX</button></p>
+  <div class="bib" id="bib-rlautoregressive" hidden><pre>@inproceedings{ak2020rlautoregressive,
+  title     = {Incorporating Reinforced Adversarial Learning in Autoregressive Image Generation},
+  author    = {Ak, Kenan E. and Xu, Ning and Lin, Zhe and Wang, Yilin},
+  booktitle = {Computer Vision -- ECCV 2020},
+  pages     = {18--34},
+  year      = {2020},
+  publisher = {Springer International Publishing},
+  doi       = {10.1007/978-3-030-58589-1_2}
+}</pre><button type="button" class="bib-copy" data-bib-copy>Copy</button></div>
   
 </article><article class="pub" id="amgan">
   <div class="pub-meta"><span class="badge accent">ICCV 2019</span></div>
   <h3 class="pub-title"><a href="https://openaccess.thecvf.com/content_ICCV_2019/html/Ak_Attribute_Manipulation_Generative_Adversarial_Networks_for_Fashion_Images_ICCV_2019_paper.html">Attribute Manipulation Generative Adversarial Networks for Fashion Images</a></h3>
   <p class="pub-authors"><b>Kenan E. Ak</b>, Joo Hwee Lim, Jo Yew Tham, Ashraf A. Kassim</p>
   
-  
+  <p class="pub-links"><a href="https://openaccess.thecvf.com/content_ICCV_2019/html/Ak_Attribute_Manipulation_Generative_Adversarial_Networks_for_Fashion_Images_ICCV_2019_paper.html">Paper</a> · <button type="button" data-bib-toggle aria-expanded="false" aria-controls="bib-amgan">BibTeX</button></p>
+  <div class="bib" id="bib-amgan" hidden><pre>@inproceedings{ak2019amgan,
+  title     = {Attribute Manipulation Generative Adversarial Networks for Fashion Images},
+  author    = {Ak, Kenan E. and Lim, Joo Hwee and Tham, Jo Yew and Kassim, Ashraf A.},
+  booktitle = {2019 IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {10540--10549},
+  year      = {2019},
+  publisher = {IEEE},
+  doi       = {10.1109/iccv.2019.01064}
+}</pre><button type="button" class="bib-copy" data-bib-copy>Copy</button></div>
   
 </article></div>
 </section>
@@ -219,6 +356,30 @@
     var next = cur === "dark" ? "light" : "dark";
     r.setAttribute("data-theme", next);
     try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+})();
+</script>
+<script>
+(function () {
+  function select(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-bib-toggle]");
+    if (t) {
+      var box = document.getElementById(t.getAttribute("aria-controls")), open = box.hidden;
+      box.hidden = !open;
+      t.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
+    }
+    var c = e.target.closest("[data-bib-copy]");
+    if (!c) return;
+    var pre = c.parentNode.querySelector("pre");
+    var done = function () { c.textContent = "Copied"; setTimeout(function () { c.textContent = "Copy"; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pre.textContent).then(done, function () { select(pre); });
+    } else { select(pre); }
   });
 })();
 </script>

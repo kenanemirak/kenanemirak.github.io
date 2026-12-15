@@ -6,6 +6,7 @@ Edit the content in this file (profile, news, publications, experience), run the
 the generated HTML together with this file. Needs only the Python 3 standard library.
 """
 import html
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -59,13 +60,102 @@ NEWS = [
      'at the TRUE-V workshop at CVPR 2026.'),
 ]
 
+# ---------------------------------------------------------------- the long-document QA illustration (numbers from
+# the paper's headline table: MMLongBench-Doc, Claude Sonnet 4.5; top-5 = Nem-CE+Scout; agent = 6-tool FC,
+# 2.68 tool calls per question). The 40 tiles stand for the pages of one PDF; which ones light up is illustrative.
+
+LONGDOC_PICK = [3, 16, 17, 25, 32]     # pages a retriever returns (0-based tile index)
+LONGDOC_OPEN = [16, 17, 32]            # pages the agent opens, in order
+
+LONGDOC = """
+<figure class="demo" data-longdoc aria-label="Five ways to give a long PDF to a vision-language model">
+  <div class="demo-top">
+    <p class="demo-label"><span class="live"></span>Feeding a long PDF to the model</p>
+    <p class="demo-q">MMLongBench-Doc · <strong>Claude Sonnet 4.5</strong></p>
+  </div>
+  <div class="demo-body ld-body">
+    <div>
+      <div class="pages" aria-hidden="true">""" + "".join(f'<span class="pg" data-pg="{i}"></span>' for i in range(40)) + """</div>
+      <p class="flow"><span data-ld-sent>5 retrieved pages</span> <span class="arrow">→</span> reader
+        <span class="tok" data-ld-tok>7.6k tokens</span></p>
+    </div>
+    <div class="demo-bars ld-bars">
+      <p class="demo-label">Accuracy · input tokens</p>
+      <ol>
+        <li data-ld-row="pdf"><span>Whole PDF</span><span class="bar"><i style="width:53.8%"></i></span><span class="pv">53.8%</span><span class="pt">80k</span></li>
+        <li data-ld-row="img"><span>Page images</span><span class="bar"><i style="width:49.6%"></i></span><span class="pv">49.6%</span><span class="pt">38k</span></li>
+        <li data-ld-row="txt"><span>Text</span><span class="bar"><i style="width:48%"></i></span><span class="pv">48.0%</span><span class="pt">27k</span></li>
+        <li data-ld-row="top5" class="on"><span>Top-5 pages</span><span class="bar"><i style="width:53.7%"></i></span><span class="pv">53.7%</span><span class="pt">7.6k</span></li>
+        <li data-ld-row="agent"><span>Agent</span><span class="bar"><i style="width:62.5%"></i></span><span class="pv">62.5%</span><span class="pt">20k</span></li>
+      </ol>
+      <p class="demo-note">Tokens: mean input tokens the reader sees per question; the retriever's own cost is not counted.</p>
+    </div>
+  </div>
+  <div class="demo-foot">
+    <div class="tabs" role="group" aria-label="How the document is given to the model">
+      <button type="button" data-ld="pdf" aria-pressed="false">PDF</button>
+      <button type="button" data-ld="img" aria-pressed="false">Images</button>
+      <button type="button" data-ld="txt" aria-pressed="false">Text</button>
+      <button type="button" data-ld="top5" aria-pressed="true">Top-5</button>
+      <button type="button" data-ld="agent" aria-pressed="false">Agent</button>
+    </div>
+    <p class="status" data-ld-status aria-live="polite">A retriever picks the 5 pages most likely to hold the answer, and only those are read. It scores about as well as the whole PDF (53.7% vs 53.8%) on about a tenth of the tokens.</p>
+  </div>
+</figure>
+<script>
+(function () {
+  var PICK = """ + str(LONGDOC_PICK) + """, OPEN = """ + str(LONGDOC_OPEN) + """;
+  var S = {
+    pdf: {sent: "The whole PDF", tok: "80k tokens",
+      status: "The raw PDF goes in as one file. It is the most expensive input, 80k tokens per question, and scores 53.8%."},
+    img: {sent: "Every page as an image", tok: "38k tokens",
+      status: "Every page goes in as an image. That is half the tokens of the PDF, but the score falls to 49.6%."},
+    txt: {sent: "Every page as parsed text", tok: "27k tokens",
+      status: "A parser (MinerU) turns each page into text first. It is cheaper again, and scores 48.0%, the lowest of the five."},
+    top5: {sent: "5 retrieved pages", tok: "7.6k tokens",
+      status: "A retriever picks the 5 pages most likely to hold the answer, and only those are read. It scores about as well as the whole PDF (53.7% vs 53.8%) on about a tenth of the tokens."},
+    agent: {sent: "Pages the agent opens", tok: "20k tokens",
+      status: "An agent reads a short catalog of the document and opens pages with tools when it needs them, 2.68 tool calls per question on average. It scores highest, 62.5%, on a quarter of the PDF's tokens."}
+  };
+  document.querySelectorAll("[data-longdoc]").forEach(function (fig) {
+    var tiles = fig.querySelectorAll("[data-pg]");
+    function show(k) {
+      var s = S[k];
+      tiles.forEach(function (t, i) {
+        var c = "pg";
+        if (k === "pdf" || k === "img" || k === "txt") c += " " + k;
+        else if (k === "top5") c += PICK.indexOf(i) >= 0 ? " pick" : " off";
+        else c += OPEN.indexOf(i) >= 0 ? " pick" : " off";
+        t.className = c;
+        t.textContent = k === "agent" && OPEN.indexOf(i) >= 0 ? String(OPEN.indexOf(i) + 1) : "";
+      });
+      fig.querySelector("[data-ld-sent]").textContent = s.sent;
+      fig.querySelector("[data-ld-tok]").textContent = s.tok;
+      fig.querySelector("[data-ld-status]").textContent = s.status;
+      fig.querySelectorAll("[data-ld-row]").forEach(function (li) {
+        li.classList.toggle("on", li.getAttribute("data-ld-row") === k);
+      });
+      fig.querySelectorAll("[data-ld]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-ld") === k));
+      });
+    }
+    fig.querySelectorAll("[data-ld]").forEach(function (b) {
+      b.addEventListener("click", function () { show(b.getAttribute("data-ld")); });
+    });
+    show("top5");
+  });
+})();
+</script>
+"""
+
+
 # ---------------------------------------------------------------- publications
 # key, year, badge, title, url, authors, venue, extra links, selected for the home page, note
 
 PUBS = [
     dict(key="repairrecall", year=2026, badge="NeurIPS 2026 · VLM4RWD",
          title="Repair or Recall? Measuring Document Faithfulness with Counterfactual PDF Perturbations",
-         url="https://openreview.net/forum?id=a88ry3DxS0",
+         url="https://openreview.net/forum?id=a88ry3DxS0", bibkey="ak2026repairorrecall",
          authors="Kenan E. Ak, Gwang Gook Lee, Jay Mohta, Yan Xu, Dimitrios Dimitriadis",
          venue="NeurIPS 2026 Workshop on Grounded and Faithful Vision-Language Models for Real-World Deployment",
          links=[("Paper", "https://openreview.net/forum?id=a88ry3DxS0"),
@@ -74,26 +164,19 @@ PUBS = [
          selected=True, demo=True),
     dict(key="routingcl", year=2026, badge="AACL 2026",
          title="Routing-Based Continual Learning for Multimodal Large Language Models",
-         url="https://arxiv.org/abs/2511.01831",
+         url="https://aclanthology.org/2026.aacl-long.99/", arxiv="2511.01831",
          authors="Jay Mohta, Kenan E. Ak, Gwang Gook Lee, Dimitrios Dimitriadis, Yan Xu, Mingwei Shen",
          venue="Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics",
-         links=[("arXiv", "https://arxiv.org/abs/2511.01831")], selected=True),
+         selected=True),
     dict(key="vlmpipelines", year=2026, badge="EMNLP 2026 Industry",
          title="An Empirical Study of VLM Pipelines for Long-Document QA",
          url="https://aclanthology.org/2026.emnlp-industry.141/",
          authors="Kenan E. Ak, Jay Mohta, Gwang Gook Lee, Yan Xu, Dimitrios Dimitriadis",
          venue="Conference on Empirical Methods in Natural Language Processing, Industry Track",
-         links=[("Paper", "https://aclanthology.org/2026.emnlp-industry.141/")], selected=True,
-         fig=dict(src="assets/longdoc_tokens.png", width=1053, height=816,
-                  alt="Scatter plot of MMLongBench-Doc accuracy against mean input tokens per question for "
-                      "raw PDF, all page images, MinerU text, top-5 page images and agent pipelines",
-                  caption="MMLongBench-Doc accuracy against input tokens per question (up and left is better). "
-                          "With Sonnet 4.5, reading only the top-5 retrieved pages scores as well as the whole "
-                          "PDF (0.537 vs 0.538) on about a tenth of the tokens (7.6k vs 80k), and the tool-using "
-                          "agents score highest.")),
+         links=[("Paper", "https://aclanthology.org/2026.emnlp-industry.141/")], selected=True, longdoc=True, arxiv="2609.29933"),
     dict(key="readrewrite", year=2026, badge="EMNLP 2026 Findings",
          title="Do VLMs Read or Rewrite? On Transcription Faithfulness in Vision-Language Models",
-         url="https://aclanthology.org/2026.findings-emnlp.1368/",
+         url="https://aclanthology.org/2026.findings-emnlp.1368/", arxiv="2607.21617",
          authors="Gwang Gook Lee, Kenan E. Ak, Jay Mohta, Yan Xu, Dimitrios Dimitriadis",
          venue="Findings of the Association for Computational Linguistics: EMNLP",
          links=[("Paper", "https://aclanthology.org/2026.findings-emnlp.1368/"),
@@ -112,6 +195,7 @@ PUBS = [
     dict(key="nice", year=2024, badge="CVPR 2024 Workshop",
          title="NICE: CVPR 2023 Challenge on Zero-shot Image Captioning",
          url="https://openaccess.thecvf.com/content/CVPR2024W/NICE/html/Kim_NICE_CVPR_2023_Challenge_on_Zero-shot_Image_Captioning_CVPRW_2024_paper.html",
+         arxiv="2309.01961",
          authors="Taehoon Kim, Pyunghwan Ahn, Sangyun Kim, …, Kenan E. Ak, Gwang Gook Lee, Yan Xu, Mingwei Shen, et al.",
          venue="IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops"),
     dict(key="videogen", year=2024, badge="IEEE TMM 2024",
@@ -148,7 +232,7 @@ PUBS = [
          authors="Kenan E. Ak, Joo Hwee Lim, Ying Sun, Jo Yew Tham, Ashraf A. Kassim", venue="arXiv preprint"),
     dict(key="rlautoregressive", year=2020, badge="ECCV 2020",
          title="Incorporating Reinforced Adversarial Learning in Autoregressive Image Generation",
-         url="https://link.springer.com/chapter/10.1007/978-3-030-58589-1_2",
+         url="https://link.springer.com/chapter/10.1007/978-3-030-58589-1_2", arxiv="2007.09923",
          authors="Kenan E. Ak, Ning Xu, Zhe Lin, Yilin Wang", venue="European Conference on Computer Vision",
          selected=True),
     dict(key="textfashion", year=2020, badge="Pattern Recognit. Lett. 2020",
@@ -177,6 +261,7 @@ PUBS = [
     dict(key="hierarchicalfashion", year=2019, badge="ICCV 2019 Workshop",
          title="Semantically Consistent Hierarchical Text to Fashion Image Synthesis with an Enhanced-Attentional Generative Adversarial Network",
          url="https://ieeexplore.ieee.org/abstract/document/9022076/",
+         open="https://openaccess.thecvf.com/content_ICCVW_2019/html/CVFAD/Ak_Semantically_Consistent_Hierarchical_Text_to_Fashion_Image_Synthesis_with_an_ICCVW_2019_paper.html",
          authors="Kenan E. Ak, Joo Hwee Lim, Jo Yew Tham, Ashraf A. Kassim",
          venue="IEEE/CVF International Conference on Computer Vision Workshops",
          links=[("Code", "https://github.com/kenanemirak/e-AttnGAN")]),
@@ -187,11 +272,13 @@ PUBS = [
     dict(key="flexiblefashion", year=2018, badge="CVPR 2018",
          title="Learning Attribute Representations with Localization for Flexible Fashion Search",
          url="https://ieeexplore.ieee.org/abstract/document/8578902/",
+         open="https://openaccess.thecvf.com/content_cvpr_2018/html/Ak_Learning_Attribute_Representations_CVPR_2018_paper.html",
          authors="Kenan E. Ak, Ashraf A. Kassim, Joo Hwee Lim, Jo Yew Tham",
          venue="IEEE/CVF Conference on Computer Vision and Pattern Recognition"),
     dict(key="fashionsearchnet", year=2018, badge="ECCV 2018 Workshop",
          title="FashionSearchNet: Fashion Search with Attribute Manipulation",
          url="https://link.springer.com/chapter/10.1007/978-3-030-11015-4_6",
+         open="https://openaccess.thecvf.com/content_eccv_2018_workshops/w14/html/Ak_FashionSearchNet_Fashion_Search_with_Attribute_Manipulation_ECCVW_2018_paper.html",
          authors="Kenan E. Ak, Ashraf A. Kassim, Joo Hwee Lim, Jo Yew Tham",
          venue="European Conference on Computer Vision Workshops"),
     dict(key="multiattribute", year=2018, badge="WACV 2018",
@@ -403,6 +490,32 @@ THEME_SCRIPT = """<script>
 })();
 </script>"""
 
+# BibTeX buttons: toggle the entry under a paper, and copy it
+BIB_SCRIPT = """<script>
+(function () {
+  function select(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-bib-toggle]");
+    if (t) {
+      var box = document.getElementById(t.getAttribute("aria-controls")), open = box.hidden;
+      box.hidden = !open;
+      t.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
+    }
+    var c = e.target.closest("[data-bib-copy]");
+    if (!c) return;
+    var pre = c.parentNode.querySelector("pre");
+    var done = function () { c.textContent = "Copied"; setTimeout(function () { c.textContent = "Copy"; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pre.textContent).then(done, function () { select(pre); });
+    } else { select(pre); }
+  });
+})();
+</script>"""
+
 JSON_LD = """<script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -433,15 +546,17 @@ JSON_LD = """<script type="application/ld+json">
 NAV = [("index.html", "Home"), ("publications.html", "Publications"), ("experience.html", "Experience")]
 
 
-def page(file, title, description, body, extra_head=""):
+def page(file, title, description, body, extra_head="", not_found=False):
     canon = SITE + "/" + ("" if file == "index.html" else file)
     current = ' aria-current="page"'
     nav = "".join(f'<a href="{f}"{current if f == file else ""}>{t}</a>' for f, t in NAV)
+    # GitHub Pages serves 404.html at whatever path was missing, so its relative links need a root base
+    base = '<base href="/">\n<meta name="robots" content="noindex">\n' if not_found else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{base}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="author" content="Kenan Emir Ak">
@@ -450,8 +565,11 @@ def page(file, title, description, body, extra_head=""):
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}/assets/kenan.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITE}/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{NAME}, {esc(ROLE)}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -478,28 +596,75 @@ def page(file, title, description, body, extra_head=""):
   </div>
 </footer>
 {THEME_SCRIPT}
+{BIB_SCRIPT if "data-bib-toggle" in body else ""}
 </body>
 </html>
 """
 
 
+def load_bib():
+    """Entries of publications.bib by citation key. Keys end with <year><PUBS key>, e.g. ak2019amgan."""
+    path = ROOT / "publications.bib"
+    if not path.exists():
+        return {}
+    s = path.read_text(encoding="utf-8")
+    out = {}
+    for m in re.finditer(r"^@\w+\{([^,\s]+),", s, re.M):
+        depth, j = 0, s.index("{", m.start())
+        while j < len(s):
+            depth += {"{": 1, "}": -1}.get(s[j], 0)
+            if depth == 0:
+                break
+            j += 1
+        out[m.group(1)] = s[m.start():j + 1]
+    return out
+
+
+BIB = load_bib()
+
+
+def bib_for(p):
+    if p.get("bibkey"):
+        return BIB.get(p["bibkey"])
+    tail = f'{p["year"]}{p["key"]}'
+    return next((v for k, v in BIB.items() if k.endswith(tail)), None)
+
+
+def pub_links(p):
+    """Explicit links, plus the title link (Paper/arXiv) and an arXiv copy when the entry names one."""
+    links = list(p.get("links", []))
+    if not any(u == p["url"] for _, u in links):
+        label = "arXiv" if "arxiv.org" in p["url"] else ("Thesis" if p["key"] == "thesis" else "Paper")
+        links.insert(0, (label, p["url"]))
+    if p.get("arxiv") and not any("arxiv.org" in u for _, u in links):
+        links.insert(1, ("arXiv", f"https://arxiv.org/abs/{p['arxiv']}"))
+    if p.get("open"):
+        links.insert(1, ("Open access", p["open"]))
+    return links
+
+
 def pub_item(p, compact):
-    links = [(l, u) for l, u in p.get("links", [])]
-    link_html = " · ".join(f'<a href="{esc(u)}">{esc(l)}</a>' for l, u in links)
+    links = pub_links(p)
+    parts = [f'<a href="{esc(u)}">{esc(l)}</a>' for l, u in links]
+    bib = bib_for(p)
+    bid = f'bib-{p["key"]}'
+    if bib:
+        parts.append(f'<button type="button" data-bib-toggle aria-expanded="false" aria-controls="{bid}">BibTeX</button>')
+    link_html = " · ".join(parts)
+    bib_html = (f'<div class="bib" id="{bid}" hidden><pre>{esc(bib)}</pre>'
+                f'<button type="button" class="bib-copy" data-bib-copy>Copy</button></div>') if bib else ""
     note = f'<span class="badge">{esc(p["note"])}</span>' if p.get("note") else ""
     venue = "" if compact else f'<p class="pub-venue">{esc(p["venue"])}</p>'
     demo = DEMO if (compact and p.get("demo")) else ""
-    f = p.get("fig") if compact else None
-    if f:
-        demo = (f'<figure class="pub-fig"><div class="plot"><img src="{f["src"]}" alt="{esc(f["alt"])}" '
-                f'width="{f["width"]}" height="{f["height"]}" loading="lazy"></div>'
-                f'<figcaption>{esc(f["caption"])}</figcaption></figure>')
+    if compact and p.get("longdoc"):
+        demo = LONGDOC
     return f"""<article class="pub" id="{p['key']}">
   <div class="pub-meta"><span class="badge accent">{esc(p['badge'])}</span>{note}</div>
   <h3 class="pub-title"><a href="{esc(p['url'])}">{esc(p['title'])}</a></h3>
   <p class="pub-authors">{authors_html(p['authors'])}</p>
   {venue}
   {f'<p class="pub-links">{link_html}</p>' if link_html else ''}
+  {bib_html}
   {demo}
 </article>"""
 
@@ -566,7 +731,8 @@ def publications():
 <section class="container page-head">
   <p class="eyebrow">{n} papers · 2015 – 2026</p>
   <h1 class="display page-title">Publications</h1>
-  <p class="page-lede">Also on <a href="{esc(SCHOLAR)}">Google Scholar</a>.</p>
+  <p class="page-lede">Also on <a href="{esc(SCHOLAR)}">Google Scholar</a>. BibTeX for every paper:
+    <a href="publications.bib">publications.bib</a>.</p>
   <label class="search"><span class="visually-hidden">Filter publications</span>
     <input type="search" placeholder="Filter by title, author or venue" data-filter></label>
 </section>
@@ -580,7 +746,11 @@ def publications():
     document.querySelectorAll("[data-year]").forEach(function (g) {{
       var shown = 0;
       g.querySelectorAll(".pub").forEach(function (p) {{
-        var hit = !q || p.textContent.toLowerCase().indexOf(q) >= 0;
+        var text = "";
+        p.querySelectorAll(".pub-meta, .pub-title, .pub-authors, .pub-venue").forEach(function (el) {{
+          text += " " + el.textContent;
+        }});
+        var hit = !q || text.toLowerCase().indexOf(q) >= 0;
         p.hidden = !hit; if (hit) shown++;
       }});
       g.hidden = shown === 0; if (shown) any = true;
@@ -635,8 +805,24 @@ def experience():
                 "Experience, education, awards and service of Kenan Emir Ak, Applied Scientist at Amazon.", body)
 
 
+def not_found():
+    body = """
+<section class="container page-head missing">
+  <p class="eyebrow">404</p>
+  <h1 class="display page-title">Page not found</h1>
+  <p class="page-lede">This page does not exist or has moved.</p>
+  <p class="missing-links"><a class="btn primary" href="index.html">Home</a>
+    <a class="btn" href="publications.html">Publications</a>
+    <a class="btn" href="wikipdf-vqa/">WikiPDF-VQA</a></p>
+</section>
+"""
+    return page("404.html", "Page not found | Kenan Emir Ak", "This page does not exist or has moved.", body,
+                not_found=True)
+
+
 def main():
-    for name, fn in (("index.html", home), ("publications.html", publications), ("experience.html", experience)):
+    for name, fn in (("index.html", home), ("publications.html", publications), ("experience.html", experience),
+                     ("404.html", not_found)):
         (ROOT / name).write_text(fn(), encoding="utf-8")
         print("wrote", name)
 
