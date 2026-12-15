@@ -244,14 +244,6 @@ nav[aria-label="Main"] a[aria-current="page"] { background: var(--line); color: 
   box-shadow: var(--shadow);
 }
 
-/* ---------- table strip ---------- */
-
-.strip-wrap { margin-top: clamp(48px, 7vw, 80px); }
-
-.strip { display: block; width: 100%; height: clamp(56px, 8vw, 104px); }
-.strip .target { fill: var(--accent); }
-.strip .ring { fill: none; stroke: var(--accent); stroke-opacity: 0.35; stroke-width: 1.5; }
-
 /* ---------- about ---------- */
 
 .about {

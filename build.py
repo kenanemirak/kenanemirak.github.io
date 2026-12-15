@@ -6,7 +6,6 @@ Edit the content in this file (profile, news, publications, experience), run the
 the generated HTML together with this file. Needs only the Python 3 standard library.
 """
 import html
-import random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -299,37 +298,6 @@ def authors_html(a):
     return esc(a).replace(esc(ME), f"<b>{esc(ME)}</b>")
 
 
-def table_strip():
-    """Decorative strip: rows of table cells, one of them edited (the benchmark's target cell)."""
-    rnd = random.Random(7)
-    w, rows, cell_h, gap = 1120, 3, 22, 8
-    out = []
-    target = None
-    for r in range(rows):
-        x = 0.0
-        while x < w:
-            cw = rnd.choice([28, 36, 44, 56, 72, 96])
-            cw = min(cw, w - x)
-            if cw < 14:
-                break
-            y = 8 + r * (cell_h + gap)
-            if r == 1 and target is None and x > 0.58 * w:
-                target = (x, y, cw)
-            else:
-                op = 0.10 + 0.32 * rnd.random() * (0.5 + 0.5 * (x / w))
-                out.append(f'<rect x="{x:.0f}" y="{y}" width="{cw - 6:.0f}" height="{cell_h}" rx="5" '
-                           f'fill="url(#strip-g)" fill-opacity="{op:.2f}"/>')
-            x += cw
-    tx, ty, tw = target
-    out.append(f'<rect class="ring" x="{tx - 5:.0f}" y="{ty - 5}" width="{tw + 4:.0f}" height="{cell_h + 10}" rx="9"/>')
-    out.append(f'<rect class="target" x="{tx:.0f}" y="{ty}" width="{tw - 6:.0f}" height="{cell_h}" rx="5"/>')
-    h = 8 + rows * (cell_h + gap) + 4
-    return (f'<svg class="strip" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">'
-            f'<defs><linearGradient id="strip-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{w}" y2="0">'
-            f'<stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--teal)"/>'
-            f'</linearGradient></defs>{"".join(out)}</svg>')
-
-
 # ---------------------------------------------------------------- the WikiPDF-VQA demo (numbers from the
 # paper: DocFaithful accuracy pooled over 8 models on REGULAR, Table 2; override rates, Table 4)
 
@@ -549,8 +517,6 @@ def home():
     <img src="assets/kenan.jpg" alt="Kenan Emir Ak" width="760" height="950">
   </figure>
 </section>
-
-<div class="container strip-wrap">{table_strip()}</div>
 
 <section class="container about">
   <p class="eyebrow">About</p>
