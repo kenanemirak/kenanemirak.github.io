@@ -83,7 +83,14 @@ PUBS = [
          url="https://aclanthology.org/2026.emnlp-industry.141/",
          authors="Kenan E. Ak, Jay Mohta, Gwang Gook Lee, Yan Xu, Dimitrios Dimitriadis",
          venue="Conference on Empirical Methods in Natural Language Processing, Industry Track",
-         links=[("Paper", "https://aclanthology.org/2026.emnlp-industry.141/")], selected=True),
+         links=[("Paper", "https://aclanthology.org/2026.emnlp-industry.141/")], selected=True,
+         fig=dict(src="assets/longdoc_tokens.png", width=1053, height=816,
+                  alt="Scatter plot of MMLongBench-Doc accuracy against mean input tokens per question for "
+                      "raw PDF, all page images, MinerU text, top-5 page images and agent pipelines",
+                  caption="MMLongBench-Doc accuracy against input tokens per question (up and left is better). "
+                          "With Sonnet 4.5, reading only the top-5 retrieved pages scores as well as the whole "
+                          "PDF (0.537 vs 0.538) on about a tenth of the tokens (7.6k vs 80k), and the tool-using "
+                          "agents score highest.")),
     dict(key="readrewrite", year=2026, badge="EMNLP 2026 Findings",
          title="Do VLMs Read or Rewrite? On Transcription Faithfulness in Vision-Language Models",
          url="https://aclanthology.org/2026.findings-emnlp.1368/",
@@ -482,6 +489,11 @@ def pub_item(p, compact):
     note = f'<span class="badge">{esc(p["note"])}</span>' if p.get("note") else ""
     venue = "" if compact else f'<p class="pub-venue">{esc(p["venue"])}</p>'
     demo = DEMO if (compact and p.get("demo")) else ""
+    f = p.get("fig") if compact else None
+    if f:
+        demo = (f'<figure class="pub-fig"><div class="plot"><img src="{f["src"]}" alt="{esc(f["alt"])}" '
+                f'width="{f["width"]}" height="{f["height"]}" loading="lazy"></div>'
+                f'<figcaption>{esc(f["caption"])}</figcaption></figure>')
     return f"""<article class="pub" id="{p['key']}">
   <div class="pub-meta"><span class="badge accent">{esc(p['badge'])}</span>{note}</div>
   <h3 class="pub-title"><a href="{esc(p['url'])}">{esc(p['title'])}</a></h3>
@@ -531,15 +543,6 @@ def home():
 <section class="container block">
   <div class="section-head"><h2>News</h2></div>
   <ol class="news">{news}</ol>
-</section>
-
-<section class="container block">
-  <a class="teaser" href="https://kenanemirak.github.io/wikipdf-vqa/">
-    <span class="eyebrow">Open benchmark</span>
-    <span class="display teaser-title">WikiPDF-VQA {ICON["arrow"]}</span>
-    <span class="teaser-text">376 questions on Wikipedia tables, each printed as a PDF in 11 versions, to test whether a
-      model reads the page or recalls the fact. Questions, builder and scorer are on GitHub.</span>
-  </a>
 </section>
 """
     return page("index.html", "Kenan Emir Ak | Applied Scientist, Amazon",
