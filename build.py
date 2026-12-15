@@ -233,7 +233,8 @@ PUBS = [
     dict(key="rlautoregressive", year=2020, badge="ECCV 2020",
          title="Incorporating Reinforced Adversarial Learning in Autoregressive Image Generation",
          url="https://link.springer.com/chapter/10.1007/978-3-030-58589-1_2", arxiv="2007.09923",
-         authors="Kenan E. Ak, Ning Xu, Zhe Lin, Yilin Wang", venue="European Conference on Computer Vision"),
+         authors="Kenan E. Ak, Ning Xu, Zhe Lin, Yilin Wang", venue="European Conference on Computer Vision",
+         earlier=True),
     dict(key="textfashion", year=2020, badge="Pattern Recognit. Lett. 2020",
          title="Semantically Consistent Text to Fashion Image Synthesis with an Enhanced Attentional Generative Adversarial Network",
          url="https://www.sciencedirect.com/science/article/pii/S0167865520300751",
@@ -256,7 +257,7 @@ PUBS = [
          title="Attribute Manipulation Generative Adversarial Networks for Fashion Images",
          url="https://openaccess.thecvf.com/content_ICCV_2019/html/Ak_Attribute_Manipulation_Generative_Adversarial_Networks_for_Fashion_Images_ICCV_2019_paper.html",
          authors="Kenan E. Ak, Joo Hwee Lim, Jo Yew Tham, Ashraf A. Kassim",
-         venue="IEEE/CVF International Conference on Computer Vision"),
+         venue="IEEE/CVF International Conference on Computer Vision", earlier=True),
     dict(key="hierarchicalfashion", year=2019, badge="ICCV 2019 Workshop",
          title="Semantically Consistent Hierarchical Text to Fashion Image Synthesis with an Enhanced-Attentional Generative Adversarial Network",
          url="https://ieeexplore.ieee.org/abstract/document/9022076/",
@@ -273,7 +274,7 @@ PUBS = [
          url="https://ieeexplore.ieee.org/abstract/document/8578902/",
          open="https://openaccess.thecvf.com/content_cvpr_2018/html/Ak_Learning_Attribute_Representations_CVPR_2018_paper.html",
          authors="Kenan E. Ak, Ashraf A. Kassim, Joo Hwee Lim, Jo Yew Tham",
-         venue="IEEE/CVF Conference on Computer Vision and Pattern Recognition"),
+         venue="IEEE/CVF Conference on Computer Vision and Pattern Recognition", earlier=True),
     dict(key="fashionsearchnet", year=2018, badge="ECCV 2018 Workshop",
          title="FashionSearchNet: Fashion Search with Attribute Manipulation",
          url="https://link.springer.com/chapter/10.1007/978-3-030-11015-4_6",
@@ -674,6 +675,7 @@ def home():
              f'<a class="icon-btn" href="{GITHUB}" aria-label="GitHub">{ICON["github"]}</a>'
              f'<a class="icon-btn" href="{LINKEDIN}" aria-label="LinkedIn">{ICON["linkedin"]}</a>')
     selected = [p for p in PUBS if p.get("selected")]
+    earlier = [p for p in PUBS if p.get("earlier")]
     news = "".join(f'<li><time datetime="{d}">{lbl}</time><div class="news-body">{txt}</div></li>'
                    for d, lbl, txt in NEWS)
     about = "".join(f"<p>{p}</p>" for p in ABOUT)
@@ -702,6 +704,8 @@ def home():
 <section class="container block">
   <div class="section-head"><h2>Selected papers</h2><a href="publications.html">All {n_pubs} publications →</a></div>
   <div class="pubs">{"".join(pub_item(p, True) for p in selected)}</div>
+  <p class="eyebrow earlier-head">Earlier work · CVPR, ICCV, ECCV</p>
+  <div class="pubs">{"".join(pub_item(p, True) for p in earlier)}</div>
 </section>
 
 <section class="container block">

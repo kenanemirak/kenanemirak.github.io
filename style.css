@@ -297,6 +297,8 @@ nav[aria-label="Main"] a[aria-current="page"] { background: var(--line); color: 
 
 .pub { padding: 22px 0; border-bottom: 1px solid var(--line); }
 
+.earlier-head { margin-top: 44px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+
 .pub-meta { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .pub-title { margin-top: 10px; font-size: 18px; line-height: 1.35; }
