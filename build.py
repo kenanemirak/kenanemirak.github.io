@@ -1,4 +1,4 @@
-"""Build the static pages of k-eak.github.io from the content below.
+"""Build the static pages of kenanemirak.github.io from the content below.
 
   python3 build.py      # writes index.html, publications.html, experience.html
 
@@ -9,7 +9,7 @@ import html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SITE = "https://k-eak.github.io"
+SITE = "https://kenanemirak.github.io"
 ME = "Kenan E. Ak"
 
 # ---------------------------------------------------------------- profile and links
@@ -18,7 +18,7 @@ NAME = "Kenan Emir Ak"
 ROLE = "Applied Scientist · Amazon"
 EMAIL = "emirak.92@gmail.com"
 SCHOLAR = "https://scholar.google.com/citations?user=1SuLOuAAAAAJ&hl=en"
-GITHUB = "https://github.com/k-eak"
+GITHUB = "https://github.com/kenanemirak"
 LINKEDIN = "https://www.linkedin.com/in/kenan-ak/"
 AMAZON_SCIENCE = "https://www.amazon.science/author/kenan-emir-ak"
 OPENREVIEW = "https://openreview.net/profile?id=~Kenan_E._Ak1"
@@ -45,7 +45,7 @@ ABOUT = [
 NEWS = [
     ("2026-12", "Dec 2026",
      '<a href="https://openreview.net/forum?id=a88ry3DxS0">Repair or Recall?</a> presented at the VLM4RWD '
-     'workshop at NeurIPS 2026 in Sydney. The <a href="https://k-eak.github.io/wikipdf-vqa/">WikiPDF-VQA '
+     'workshop at NeurIPS 2026 in Sydney. The <a href="https://kenanemirak.github.io/wikipdf-vqa/">WikiPDF-VQA '
      'benchmark and code</a> are out.'),
     ("2026", "2026",
      'Two papers at EMNLP 2026: <a href="https://aclanthology.org/2026.emnlp-industry.141/">VLM pipelines for '
@@ -69,8 +69,8 @@ PUBS = [
          authors="Kenan E. Ak, Gwang Gook Lee, Jay Mohta, Yan Xu, Dimitrios Dimitriadis",
          venue="NeurIPS 2026 Workshop on Grounded and Faithful Vision-Language Models for Real-World Deployment",
          links=[("Paper", "https://openreview.net/forum?id=a88ry3DxS0"),
-                ("Code", "https://github.com/k-eak/wikipdf-vqa"),
-                ("Project page", "https://k-eak.github.io/wikipdf-vqa/")],
+                ("Code", "https://github.com/kenanemirak/wikipdf-vqa"),
+                ("Project page", "https://kenanemirak.github.io/wikipdf-vqa/")],
          selected=True, demo=True),
     dict(key="routingcl", year=2026, badge="AACL 2026",
          title="Routing-Based Continual Learning for Multimodal Large Language Models",
@@ -148,7 +148,7 @@ PUBS = [
          title="Semantically Consistent Text to Fashion Image Synthesis with an Enhanced Attentional Generative Adversarial Network",
          url="https://www.sciencedirect.com/science/article/pii/S0167865520300751",
          authors="Kenan E. Ak, Joo Hwee Lim, Jo Yew Tham, Ashraf A. Kassim", venue="Pattern Recognition Letters",
-         links=[("Code", "https://github.com/k-eak/e-AttnGAN")]),
+         links=[("Code", "https://github.com/kenanemirak/e-AttnGAN")]),
     dict(key="crossmodal", year=2020, badge="ICIP 2020",
          title="Learning Cross-Modal Representations for Language-Based Image Manipulation",
          url="https://ieeexplore.ieee.org/abstract/document/9191228/",
@@ -172,7 +172,7 @@ PUBS = [
          url="https://ieeexplore.ieee.org/abstract/document/9022076/",
          authors="Kenan E. Ak, Joo Hwee Lim, Jo Yew Tham, Ashraf A. Kassim",
          venue="IEEE/CVF International Conference on Computer Vision Workshops",
-         links=[("Code", "https://github.com/k-eak/e-AttnGAN")]),
+         links=[("Code", "https://github.com/kenanemirak/e-AttnGAN")]),
     dict(key="thesis", year=2019, badge="Ph.D. thesis",
          title="Deep Learning Approaches for Attribute Manipulation and Text-to-Image Synthesis",
          url="https://scholarbank.nus.edu.sg/handle/10635/167554",
@@ -402,8 +402,8 @@ JSON_LD = """<script type="application/ld+json">
   "@type": "Person",
   "name": "Kenan Emir Ak",
   "alternateName": ["Kenan E. Ak", "Kenan Ak"],
-  "url": "https://k-eak.github.io/",
-  "image": "https://k-eak.github.io/assets/kenan.jpg",
+  "url": "https://kenanemirak.github.io/",
+  "image": "https://kenanemirak.github.io/assets/kenan.jpg",
   "jobTitle": "Applied Scientist",
   "worksFor": {"@type": "Organization", "name": "Amazon"},
   "alumniOf": [
@@ -416,7 +416,7 @@ JSON_LD = """<script type="application/ld+json">
   "sameAs": [
     "https://scholar.google.com/citations?user=1SuLOuAAAAAJ",
     "https://www.linkedin.com/in/kenan-ak/",
-    "https://github.com/k-eak",
+    "https://github.com/kenanemirak",
     "https://www.amazon.science/author/kenan-emir-ak",
     "https://openreview.net/profile?id=~Kenan_E._Ak1"
   ]
@@ -534,7 +534,7 @@ def home():
 </section>
 
 <section class="container block">
-  <a class="teaser" href="https://k-eak.github.io/wikipdf-vqa/">
+  <a class="teaser" href="https://kenanemirak.github.io/wikipdf-vqa/">
     <span class="eyebrow">Open benchmark</span>
     <span class="display teaser-title">WikiPDF-VQA {ICON["arrow"]}</span>
     <span class="teaser-text">376 questions on Wikipedia tables, each printed as a PDF in 11 versions, to test whether a

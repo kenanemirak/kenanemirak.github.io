@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://k-eak.github.io/sitemap.xml
+Sitemap: https://kenanemirak.github.io/sitemap.xml
