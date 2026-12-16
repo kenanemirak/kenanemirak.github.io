@@ -37,7 +37,7 @@ ABOUT = [
     'Before Amazon I was a Scientist at the Institute for Infocomm Research (I2R), A*STAR, Singapore, and a '
     'research intern at Adobe in San Jose. I received my Ph.D. in Electrical and Computer Engineering from '
     'the National University of Singapore, fully funded by the Singapore International Graduate Award. My '
-    'Ph.D. focused on text-to-image generation, attribute manipulation and fashion retrieval, with papers '
+    'Ph.D. focused on text-to-image generation, attribute manipulation and image retrieval, with papers '
     'at CVPR, ICCV and ECCV.',
     f'More on <a href="{SCHOLAR}">Google Scholar</a>, <a href="{AMAZON_SCIENCE}">Amazon Science</a> and '
     f'<a href="{OPENREVIEW}">OpenReview</a>.',
@@ -155,7 +155,7 @@ LONGDOC = """
 PUBS = [
     dict(key="repairrecall", year=2026, badge="NeurIPS 2026 · VLM4RWD",
          title="Repair or Recall? Measuring Document Faithfulness with Counterfactual PDF Perturbations",
-         url="https://openreview.net/forum?id=a88ry3DxS0", bibkey="ak2026repairorrecall",
+         url="https://openreview.net/forum?id=a88ry3DxS0", arxiv="2612.24622", bibkey="ak2026repairorrecall",
          authors="Kenan E. Ak, Gwang Gook Lee, Jay Mohta, Yan Xu, Dimitrios Dimitriadis",
          venue="NeurIPS 2026 Workshop on Grounded and Faithful Vision-Language Models for Real-World Deployment",
          links=[("Paper", "https://openreview.net/forum?id=a88ry3DxS0"),
