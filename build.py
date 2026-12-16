@@ -24,8 +24,8 @@ LINKEDIN = "https://www.linkedin.com/in/kenan-ak/"
 AMAZON_SCIENCE = "https://www.amazon.science/author/kenan-emir-ak"
 OPENREVIEW = "https://openreview.net/profile?id=~Kenan_E._Ak1"
 
-LEDE = ('I work on vision-language models and multimodal learning, from how models <em>read</em> documents '
-        'to how they generate and edit images.')
+LEDE = ('I work on large language models, <span style="white-space:nowrap">vision-language</span> models and '
+        'multimodal learning.')
 
 ABOUT = [
     'I am an Applied Scientist at Amazon, working on large language models, vision-language models and '
