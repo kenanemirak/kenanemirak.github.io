@@ -37,8 +37,8 @@ ABOUT = [
     'Before Amazon I was a Scientist at the Institute for Infocomm Research (I2R), A*STAR, Singapore, and a '
     'research intern at Adobe in San Jose. I received my Ph.D. in Electrical and Computer Engineering from '
     'the National University of Singapore, fully funded by the Singapore International Graduate Award. My '
-    'Ph.D. work on text-to-image generation, attribute manipulation and fashion retrieval appeared at CVPR, '
-    'ICCV and ECCV.',
+    'Ph.D. focused on text-to-image generation, attribute manipulation and fashion retrieval, with papers '
+    'at CVPR, ICCV and ECCV.',
     f'More on <a href="{SCHOLAR}">Google Scholar</a>, <a href="{AMAZON_SCIENCE}">Amazon Science</a> and '
     f'<a href="{OPENREVIEW}">OpenReview</a>.',
 ]
@@ -53,8 +53,8 @@ NEWS = [
      'long-document QA</a> (Industry Track) and <a href="https://aclanthology.org/2026.findings-emnlp.1368/">Do '
      'VLMs Read or Rewrite?</a> (Findings).'),
     ("2026", "2026",
-     '<a href="https://arxiv.org/abs/2511.01831">Routing-Based Continual Learning for Multimodal Large '
-     'Language Models</a> accepted at AACL 2026.'),
+     '<a href="https://aclanthology.org/2026.aacl-long.99/">Routing-Based Continual Learning for Multimodal Large '
+     'Language Models</a> at AACL 2026.'),
     ("2026", "2026",
      '<a href="https://www.amazon.science/publications/do-vlms-read-or-rewrite">Do VLMs Read or Rewrite?</a> '
      'at the TRUE-V workshop at CVPR 2026.'),
