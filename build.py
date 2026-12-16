@@ -714,8 +714,8 @@ def home():
 </section>
 """
     return page("index.html", "Kenan Emir Ak | Applied Scientist, Amazon",
-                "Kenan Emir Ak (Kenan E. Ak) is an Applied Scientist at Amazon working on vision-language "
-                "models, document understanding and multimodal learning. Ph.D., National University of Singapore.",
+                "Kenan Emir Ak (Kenan E. Ak) is an Applied Scientist at Amazon working on large language "
+                "models, vision-language models and multimodal learning. Ph.D., National University of Singapore.",
                 body, JSON_LD)
 
 
